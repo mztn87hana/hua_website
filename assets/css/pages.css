@@ -62,6 +62,13 @@ section[id] { scroll-margin-top: 6rem; }
 
 .service-tabs a.active { opacity: 1; border-bottom-color: var(--accent-sub); }
 
+/* big heading for the service you are viewing (between the tabs and the jump buttons) */
+.service-heading { padding-top: 3rem; padding-bottom: 0.25rem; }
+
+.service-heading-title { font-family: var(--font-en); font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 400; letter-spacing: 0.15em; line-height: 1.2; }
+
+.service-heading-ja { font-size: 0.85rem; opacity: 0.7; letter-spacing: 0.15em; margin-top: 0.6rem; }
+
 @media (max-width: 520px) {
   .service-tabs { gap: 1.25rem; }
 }
