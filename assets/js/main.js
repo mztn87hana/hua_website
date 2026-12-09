@@ -220,10 +220,20 @@ if (productModal && productCards.length) {
     sizeEl.textContent = card.dataset.size || '';
     colorEl.textContent = card.dataset.color || '';
 
-    orderNoteEl.textContent = `ご注文希望の"${card.dataset.name}"を、インスタグラムDMでお送りください`;
-    const canOrder = !isSold && card.dataset.lease !== 'true';
-    orderNoteEl.style.display = canOrder ? 'block' : 'none';
-    buyBtn.style.display = canOrder ? 'inline-block' : 'none';
+    const isLease = card.dataset.lease === 'true';
+    if (isLease) {
+      orderNoteEl.textContent = 'リース・衣装提供のご相談は、COSTUMEのページからお願いします';
+      buyBtn.textContent = 'COSTUMEのページへ';
+      buyBtn.href = 'costume.html';
+      buyBtn.removeAttribute('target');
+    } else {
+      orderNoteEl.textContent = `ご注文希望の"${card.dataset.name}"を、インスタグラムDMでお送りください`;
+      buyBtn.textContent = '購入する';
+      buyBtn.href = 'https://ig.me/m/hua.__official';
+      buyBtn.target = '_blank';
+    }
+    orderNoteEl.style.display = isSold ? 'none' : 'block';
+    buyBtn.style.display = isSold ? 'none' : 'inline-block';
 
     productModal.classList.add('open');
     document.body.style.overflow = 'hidden';
