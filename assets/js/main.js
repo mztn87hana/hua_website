@@ -42,6 +42,13 @@ document.querySelectorAll('.accordion-trigger').forEach(trigger => {
   });
 });
 
+// open the accordion card named in the URL (e.g. bouquet.html#memory)
+const hashCard = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+if (hashCard && hashCard.classList.contains('accordion-item')) {
+  hashCard.classList.add('open');
+  hashCard.scrollIntoView();
+}
+
 // photo slider: all photos sit side by side and the row slides (drag with mouse / finger)
 function createSlider(sliderEl, onChange) {
   const track = sliderEl.querySelector('.slider-track');
@@ -229,8 +236,8 @@ if (worksModal) {
     worksNext.disabled = index === count - 1;
   });
 
-  function openWorksModal(i) {
-    worksSlider.setSlides(worksImgs.map(img => img.src), i);
+  function openWorksModal(group, i) {
+    worksSlider.setSlides(group.map(img => img.src), i);
     worksModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -240,7 +247,14 @@ if (worksModal) {
     document.body.style.overflow = '';
   }
 
-  worksImgs.forEach((img, i) => img.closest('.work-thumb').addEventListener('click', () => openWorksModal(i)));
+  worksImgs.forEach(img => {
+    const thumb = img.closest('.work-thumb');
+    thumb.addEventListener('click', () => {
+      const scope = thumb.closest('.accordion-body') || document;
+      const group = [...scope.querySelectorAll('.work-thumb img')];
+      openWorksModal(group, group.indexOf(img));
+    });
+  });
   worksModalClose.addEventListener('click', closeWorksModal);
   worksModal.addEventListener('click', e => { if (e.target === worksModal) closeWorksModal(); });
   worksPrev.addEventListener('click', () => worksSlider.goTo(worksSlider.getIndex() - 1));
