@@ -84,6 +84,17 @@ section[id] { scroll-margin-top: 6rem; }
 
 .work-thumb:hover img { transform: scale(1.04); }
 
+/* MEMORY photos: whitish hover instead of zoom */
+#memory .work-thumb { position: relative; }
+
+#memory .work-thumb:hover img { transform: none; }
+
+#memory .work-thumb::after { content: ''; position: absolute; inset: 0; background-color: rgba(212, 206, 255, 0.22); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+
+@media (hover: hover) {
+  #memory .work-thumb:hover::after { opacity: 1; }
+}
+
 /* two portrait photos on top, one wide photo underneath */
 .service-works-grid.works-grid-mixed { grid-template-columns: repeat(2, 1fr); }
 
