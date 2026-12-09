@@ -367,7 +367,7 @@ section[id] { scroll-margin-top: 6rem; }
 
 .faq-answer { display: flex; align-items: baseline; gap: 1rem; }
 
-.faq-answer p { flex: 1; }
+.faq-answer p { flex: 1; text-wrap: pretty; }
 
 /* works accordion cards (GIFT) */
 .works-accordion { display: flex; flex-direction: column; gap: 1rem; max-width: 760px; }
