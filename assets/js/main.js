@@ -66,6 +66,31 @@ document.querySelectorAll('.accordion-trigger').forEach(trigger => {
   });
 });
 
+// modal helpers: slide animation + swipe/drag (mouse, touch, pen)
+function animateSlide(img, dir) {
+  img.classList.remove('slide-next', 'slide-prev');
+  if (!dir) return;
+  void img.offsetWidth;
+  img.classList.add(dir > 0 ? 'slide-next' : 'slide-prev');
+}
+
+function enableSwipe(el, onPrev, onNext) {
+  let startX = null;
+  el.addEventListener('pointerdown', e => { startX = e.clientX; });
+  document.addEventListener('pointercancel', () => { startX = null; });
+  document.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const delta = e.clientX - startX;
+    startX = null;
+    if (Math.abs(delta) < 40) return;
+    // ドラッグ直後のクリックでモーダルが閉じたりしないよう、一度だけ止める
+    const block = ev => ev.stopPropagation();
+    window.addEventListener('click', block, { capture: true, once: true });
+    setTimeout(() => window.removeEventListener('click', block, true), 80);
+    if (delta < 0) onNext(); else onPrev();
+  });
+}
+
 // past works modal (front/side swipe pairs)
 const modal = document.getElementById('gallery-modal');
 const modalImg = document.getElementById('modal-img');
@@ -78,9 +103,10 @@ if (modal && pairItems.length) {
 
   const dotsWrap = document.getElementById('modal-dots');
 
-  function showImage(index) {
+  function showImage(index, dir = 0) {
     currentIndex = (index + images.length) % images.length;
     modalImg.src = images[currentIndex];
+    animateSlide(modalImg, dir);
     dotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
       dot.classList.toggle('active', i === currentIndex);
     });
@@ -93,7 +119,7 @@ if (modal && pairItems.length) {
       dot.type = 'button';
       dot.className = 'modal-dot';
       dot.setAttribute('aria-label', `${i + 1}枚目を表示`);
-      dot.addEventListener('click', () => showImage(i));
+      dot.addEventListener('click', () => showImage(i, i > currentIndex ? 1 : -1));
       dotsWrap.appendChild(dot);
     });
   }
@@ -115,16 +141,11 @@ if (modal && pairItems.length) {
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
-  let touchStartX = null;
-  const modalContent = modal.querySelector('.modal-content');
-  modalContent.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-  modalContent.addEventListener('touchend', e => {
-    if (touchStartX === null) return;
-    const delta = e.changedTouches[0].clientX - touchStartX;
-    if (delta < -40) showImage(currentIndex + 1);
-    else if (delta > 40) showImage(currentIndex - 1);
-    touchStartX = null;
-  });
+  enableSwipe(
+    modal.querySelector('.modal-content'),
+    () => showImage(currentIndex - 1, -1),
+    () => showImage(currentIndex + 1, 1)
+  );
 }
 
 // product modal (KNIT ITEMS)
@@ -187,9 +208,10 @@ if (worksModal) {
   const worksImgs = [...document.querySelectorAll('.work-thumb img')];
   let worksIndex = 0;
 
-  function showWorksImage(i) {
+  function showWorksImage(i, dir = 0) {
     worksIndex = (i + worksImgs.length) % worksImgs.length;
     worksModalImg.src = worksImgs[worksIndex].src;
+    animateSlide(worksModalImg, dir);
   }
 
   function openWorksModal(i) {
@@ -206,6 +228,12 @@ if (worksModal) {
   worksImgs.forEach((img, i) => img.closest('.work-thumb').addEventListener('click', () => openWorksModal(i)));
   worksModalClose.addEventListener('click', closeWorksModal);
   worksModal.addEventListener('click', e => { if (e.target === worksModal) closeWorksModal(); });
-  document.getElementById('works-modal-prev')?.addEventListener('click', () => showWorksImage(worksIndex - 1));
-  document.getElementById('works-modal-next')?.addEventListener('click', () => showWorksImage(worksIndex + 1));
+  document.getElementById('works-modal-prev')?.addEventListener('click', () => showWorksImage(worksIndex - 1, -1));
+  document.getElementById('works-modal-next')?.addEventListener('click', () => showWorksImage(worksIndex + 1, 1));
+
+  enableSwipe(
+    worksModal.querySelector('.modal-content'),
+    () => showWorksImage(worksIndex - 1, -1),
+    () => showWorksImage(worksIndex + 1, 1)
+  );
 }
