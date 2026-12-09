@@ -459,11 +459,16 @@ section[id] { scroll-margin-top: 6rem; }
 
 .knit-card:hover { border-color: var(--accent-main); }
 
-.knit-card-img { aspect-ratio: 3/4; background-color: #1A1A1A; overflow: hidden; }
+.knit-card-img { position: relative; aspect-ratio: 3/4; background-color: #1A1A1A; overflow: hidden; }
 
-.knit-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.knit-card-img img { width: 100%; height: 100%; object-fit: cover; }
 
-.knit-card:hover .knit-card-img img { transform: scale(1.04); }
+/* hover: the photo turns whitish (no zoom) */
+.knit-card-img::after { content: ''; position: absolute; inset: 0; background-color: rgba(255, 255, 255, 0.22); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+
+@media (hover: hover) {
+  .knit-card:hover .knit-card-img::after { opacity: 1; }
+}
 
 .knit-card-info { flex: 1; padding: 0.75rem; border-top: 1px solid var(--line); }
 
