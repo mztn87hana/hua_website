@@ -464,7 +464,7 @@ section[id] { scroll-margin-top: 6rem; }
 .knit-card-img img { width: 100%; height: 100%; object-fit: cover; }
 
 /* hover: the photo turns whitish (no zoom) */
-.knit-card-img::after { content: ''; position: absolute; inset: 0; background-color: rgba(255, 255, 255, 0.22); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.knit-card-img::after { content: ''; position: absolute; inset: 0; background-color: rgba(232, 228, 255, 0.22); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 
 @media (hover: hover) {
   .knit-card:hover .knit-card-img::after { opacity: 1; }
