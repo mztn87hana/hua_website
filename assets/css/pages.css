@@ -370,6 +370,8 @@ section[id] { scroll-margin-top: 6rem; }
 
 .works-accordion .accordion-body > p { opacity: 0.8; margin-bottom: 1.25rem; }
 
+.works-accordion .accordion-item.open { cursor: pointer; }
+
 .works-accordion .scene-list { margin-bottom: 1.5rem; }
 
 .accordion-item[id] { scroll-margin-top: 6rem; }

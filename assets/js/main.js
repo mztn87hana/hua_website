@@ -42,6 +42,16 @@ document.querySelectorAll('.accordion-trigger').forEach(trigger => {
   });
 });
 
+// works accordion: while a card is open, a click anywhere inside it closes it (photos still open the viewer)
+document.querySelectorAll('.works-accordion .accordion-item').forEach(item => {
+  item.addEventListener('click', e => {
+    if (!item.classList.contains('open')) return;
+    if (e.target.closest('.accordion-trigger') || e.target.closest('.work-thumb')) return;
+    if (window.getSelection().toString()) return;
+    item.classList.remove('open');
+  });
+});
+
 // open the accordion card named in the URL (e.g. bouquet.html#memory)
 const hashCard = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
 if (hashCard && hashCard.classList.contains('accordion-item')) {
