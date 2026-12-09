@@ -215,13 +215,15 @@ if (productModal && productCards.length) {
     priceEl.classList.toggle('sold', isSold);
 
     descEl.textContent = card.dataset.desc || '';
+    descEl.style.display = card.dataset.desc ? '' : 'none';
     materialEl.textContent = card.dataset.material || '';
     sizeEl.textContent = card.dataset.size || '';
     colorEl.textContent = card.dataset.color || '';
 
     orderNoteEl.textContent = `ご注文希望の"${card.dataset.name}"を、インスタグラムDMでお送りください`;
-    orderNoteEl.style.display = isSold ? 'none' : 'block';
-    buyBtn.style.display = isSold ? 'none' : 'inline-block';
+    const canOrder = !isSold && card.dataset.lease !== 'true';
+    orderNoteEl.style.display = canOrder ? 'block' : 'none';
+    buyBtn.style.display = canOrder ? 'inline-block' : 'none';
 
     productModal.classList.add('open');
     document.body.style.overflow = 'hidden';
