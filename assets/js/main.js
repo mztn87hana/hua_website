@@ -203,11 +203,35 @@ if (productModal && productCards.length) {
   const buyBtn = document.getElementById('product-modal-buy');
   const closeBtn2 = document.getElementById('product-modal-close');
 
+  const productDotsWrap = document.getElementById('product-modal-dots');
+
+  const productSlider = createSlider(imgWrap, index => {
+    productDotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  });
+
+  function buildProductDots(count) {
+    productDotsWrap.innerHTML = '';
+    if (count < 2) return;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'modal-dot';
+      dot.setAttribute('aria-label', `${i + 1}枚目を表示`);
+      dot.addEventListener('click', () => productSlider.goTo(i));
+      productDotsWrap.appendChild(dot);
+    }
+    productSlider.goTo(0, false);
+  }
+
   function openProductModal(card) {
-    const img = card.dataset.img;
-    imgWrap.innerHTML = img
-      ? `<img src="${img}" alt="${card.dataset.name}">`
-      : `<div class="img-placeholder">coming soon...</div>`;
+    const urls = (card.dataset.imgs || '').split('|').filter(Boolean);
+    productSlider.setSlides(urls, 0);
+    if (urls.length === 0) {
+      imgWrap.querySelector('.slider-track').innerHTML = '<div class="img-placeholder">coming soon...</div>';
+    }
+    buildProductDots(urls.length);
 
     nameEl.textContent = card.dataset.name;
 
