@@ -66,68 +66,114 @@ document.querySelectorAll('.accordion-trigger').forEach(trigger => {
   });
 });
 
-// modal helpers: slide animation + swipe/drag (mouse, touch, pen)
-function animateSlide(img, dir) {
-  img.classList.remove('slide-next', 'slide-prev');
-  if (!dir) return;
-  void img.offsetWidth;
-  img.classList.add(dir > 0 ? 'slide-next' : 'slide-prev');
-}
-
-function enableSwipe(el, onPrev, onNext) {
+// photo slider: all photos sit side by side and the row slides (drag with mouse / finger)
+function createSlider(sliderEl, onChange) {
+  const track = sliderEl.querySelector('.slider-track');
+  let index = 0;
+  let count = 0;
   let startX = null;
-  el.addEventListener('pointerdown', e => { startX = e.clientX; });
-  document.addEventListener('pointercancel', () => { startX = null; });
-  document.addEventListener('pointerup', e => {
-    if (startX === null) return;
-    const delta = e.clientX - startX;
-    startX = null;
-    if (Math.abs(delta) < 40) return;
-    // ドラッグ直後のクリックでモーダルが閉じたりしないよう、一度だけ止める
-    const block = ev => ev.stopPropagation();
-    window.addEventListener('click', block, { capture: true, once: true });
-    setTimeout(() => window.removeEventListener('click', block, true), 80);
-    if (delta < 0) onNext(); else onPrev();
+  let startTime = 0;
+  let dragDX = 0;
+  let moved = false;
+
+  function render(animate) {
+    track.style.transition = animate ? 'transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none';
+    track.style.transform = `translateX(calc(${-index * 100}% + ${dragDX}px))`;
+  }
+
+  function goTo(i, animate = true) {
+    index = Math.max(0, Math.min(count - 1, i));
+    dragDX = 0;
+    render(animate);
+    onChange(index, count);
+  }
+
+  function setSlides(urls, startIndex = 0) {
+    track.innerHTML = '';
+    urls.forEach(url => {
+      const img = new Image();
+      img.src = url;
+      img.alt = '';
+      img.draggable = false;
+      track.appendChild(img);
+    });
+    count = urls.length;
+    goTo(startIndex, false);
+  }
+
+  sliderEl.addEventListener('pointerdown', e => {
+    startX = e.clientX;
+    startTime = Date.now();
+    dragDX = 0;
+    moved = false;
+    sliderEl.setPointerCapture(e.pointerId);
   });
+
+  sliderEl.addEventListener('pointermove', e => {
+    if (startX === null) return;
+    let dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    const atEdge = (index === 0 && dx > 0) || (index === count - 1 && dx < 0);
+    dragDX = atEdge ? dx * 0.35 : dx;
+    render(false);
+  });
+
+  function endDrag(e) {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    const quick = Date.now() - startTime < 250 && Math.abs(dx) > 25;
+    const far = Math.abs(dx) > Math.min(60, sliderEl.clientWidth * 0.2);
+    startX = null;
+    if (moved) {
+      // ドラッグ直後のクリックでモーダルが閉じたりしないよう、一度だけ止める
+      const block = ev => ev.stopPropagation();
+      window.addEventListener('click', block, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener('click', block, true), 80);
+    }
+    if (far || quick) goTo(index + (dx < 0 ? 1 : -1));
+    else goTo(index);
+  }
+
+  sliderEl.addEventListener('pointerup', endDrag);
+  sliderEl.addEventListener('pointercancel', () => {
+    if (startX === null) return;
+    startX = null;
+    goTo(index);
+  });
+
+  return { setSlides, goTo, getIndex: () => index };
 }
 
 // past works modal (front/side swipe pairs)
 const modal = document.getElementById('gallery-modal');
-const modalImg = document.getElementById('modal-img');
 const modalClose = document.getElementById('modal-close');
 const pairItems = document.querySelectorAll('.pair-item');
 
 if (modal && pairItems.length) {
-  let images = [];
-  let currentIndex = 0;
-
   const dotsWrap = document.getElementById('modal-dots');
 
-  function showImage(index, dir = 0) {
-    currentIndex = (index + images.length) % images.length;
-    modalImg.src = images[currentIndex];
-    animateSlide(modalImg, dir);
+  const slider = createSlider(document.getElementById('modal-slider'), index => {
     dotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentIndex);
+      dot.classList.toggle('active', i === index);
     });
-  }
+  });
 
-  function buildDots() {
+  function buildDots(count) {
     dotsWrap.innerHTML = '';
-    images.forEach((_, i) => {
+    for (let i = 0; i < count; i++) {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'modal-dot';
       dot.setAttribute('aria-label', `${i + 1}枚目を表示`);
-      dot.addEventListener('click', () => showImage(i, i > currentIndex ? 1 : -1));
+      dot.addEventListener('click', () => slider.goTo(i));
       dotsWrap.appendChild(dot);
-    });
+    }
   }
 
   function openModal(item) {
-    images = [item.dataset.front, item.dataset.side];
-    buildDots();
-    showImage(0);
+    const urls = [item.dataset.front, item.dataset.side];
+    buildDots(urls.length);
+    slider.setSlides(urls, 0);
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -140,12 +186,6 @@ if (modal && pairItems.length) {
   pairItems.forEach(item => item.addEventListener('click', () => openModal(item)));
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-
-  enableSwipe(
-    modal.querySelector('.modal-content'),
-    () => showImage(currentIndex - 1, -1),
-    () => showImage(currentIndex + 1, 1)
-  );
 }
 
 // product modal (KNIT ITEMS)
@@ -203,19 +243,18 @@ if (productModal && productCards.length) {
 const worksModal = document.getElementById('works-modal');
 
 if (worksModal) {
-  const worksModalImg = document.getElementById('works-modal-img');
   const worksModalClose = document.getElementById('works-modal-close');
+  const worksPrev = document.getElementById('works-modal-prev');
+  const worksNext = document.getElementById('works-modal-next');
   const worksImgs = [...document.querySelectorAll('.work-thumb img')];
-  let worksIndex = 0;
 
-  function showWorksImage(i, dir = 0) {
-    worksIndex = (i + worksImgs.length) % worksImgs.length;
-    worksModalImg.src = worksImgs[worksIndex].src;
-    animateSlide(worksModalImg, dir);
-  }
+  const worksSlider = createSlider(document.getElementById('works-modal-slider'), (index, count) => {
+    worksPrev.disabled = index === 0;
+    worksNext.disabled = index === count - 1;
+  });
 
   function openWorksModal(i) {
-    showWorksImage(i);
+    worksSlider.setSlides(worksImgs.map(img => img.src), i);
     worksModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -228,12 +267,6 @@ if (worksModal) {
   worksImgs.forEach((img, i) => img.closest('.work-thumb').addEventListener('click', () => openWorksModal(i)));
   worksModalClose.addEventListener('click', closeWorksModal);
   worksModal.addEventListener('click', e => { if (e.target === worksModal) closeWorksModal(); });
-  document.getElementById('works-modal-prev')?.addEventListener('click', () => showWorksImage(worksIndex - 1, -1));
-  document.getElementById('works-modal-next')?.addEventListener('click', () => showWorksImage(worksIndex + 1, 1));
-
-  enableSwipe(
-    worksModal.querySelector('.modal-content'),
-    () => showWorksImage(worksIndex - 1, -1),
-    () => showWorksImage(worksIndex + 1, 1)
-  );
+  worksPrev.addEventListener('click', () => worksSlider.goTo(worksSlider.getIndex() - 1));
+  worksNext.addEventListener('click', () => worksSlider.goTo(worksSlider.getIndex() + 1));
 }

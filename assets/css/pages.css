@@ -249,21 +249,15 @@ section[id] { scroll-margin-top: 6rem; }
 .modal-dot.active { background-color: var(--text-light); }
 
 /* swipe / slide */
-.modal-content { touch-action: pan-y; }
+.slider { overflow: hidden; touch-action: pan-y; cursor: grab; }
 
-.modal-content img { user-select: none; -webkit-user-drag: none; }
+.slider:active { cursor: grabbing; }
 
-@keyframes slide-from-right { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+.slider-track { display: flex; align-items: center; will-change: transform; }
 
-@keyframes slide-from-left { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+.slider-track img { flex: 0 0 100%; width: 100%; max-height: 70vh; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 
-.modal-content img.slide-next { animation: slide-from-right 0.3s ease; }
-
-.modal-content img.slide-prev { animation: slide-from-left 0.3s ease; }
-
-@media (prefers-reduced-motion: reduce) {
-  .modal-content img.slide-next, .modal-content img.slide-prev { animation: none; }
-}
+.modal-arrow:disabled { visibility: hidden; }
 
 /* arrows on the image (no box) */
 .modal-arrow {
