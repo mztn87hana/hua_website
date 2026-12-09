@@ -1,5 +1,5 @@
 /* page hero */
-.page-hero { padding: 10rem 1.5rem 4rem; border-bottom: 1px solid var(--line); }
+.page-hero { padding: 10rem 1.5rem 4rem; }
 
 .page-hero-sub {
   font-family: var(--font-en);
@@ -22,7 +22,7 @@
 .page-hero-ja { font-size: 0.85rem; font-weight: 400; opacity: 0.7; letter-spacing: 0.15em; margin-top: 0.75rem; display: block; }
 
 /* service quick nav (jump-to-section pills) */
-.service-quicknav { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-top: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.service-quicknav { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-top: 1.5rem; padding-bottom: 1.5rem; }
 
 .service-quicknav a {
   font-family: var(--font-en);
