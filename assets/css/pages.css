@@ -285,12 +285,12 @@ section[id] { scroll-margin-top: 6rem; }
 
 .modal-arrow-next { right: 0.25rem; }
 
-.modal-arrow:hover { opacity: 1; }
+.modal-arrow:hover { opacity: 1; color: var(--accent-sub); }
 
 @media (hover: hover) {
   .modal-arrow { opacity: 0; }
   .modal-content:hover .modal-arrow { opacity: 0.8; }
-  .modal-content:hover .modal-arrow:hover { opacity: 1; }
+  .modal-content:hover .modal-arrow:hover { opacity: 1; color: var(--accent-sub); }
 }
 
 /* about */
