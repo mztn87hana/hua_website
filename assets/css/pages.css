@@ -360,6 +360,16 @@ section[id] { scroll-margin-top: 6rem; }
 
 .accordion-item.open .accordion-body { display: block; }
 
+/* GIFT works cards: down-triangle toggle */
+.works-accordion .accordion-icon { font-size: 0; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--accent-sub); }
+
+.works-accordion .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+
+/* price line inside a card */
+.card-price { margin: 1.25rem 0; font-size: 0.9rem; }
+
+.card-price-label { margin-right: 1rem; font-size: 0.75rem; color: var(--accent-sub); }
+
 /* FAQ: Q / A labels */
 .faq-q, .faq-a { flex-shrink: 0; width: 1.4rem; font-size: 1rem; font-weight: 600; letter-spacing: 0.05em; }
 
