@@ -199,6 +199,7 @@ if (productModal && productCards.length) {
   const sizeEl = document.getElementById('product-modal-size');
   const colorEl = document.getElementById('product-modal-color');
   const orderNoteEl = document.getElementById('product-modal-order-note');
+  const noteEl = document.getElementById('product-modal-note');
   const buyBtn = document.getElementById('product-modal-buy');
   const closeBtn2 = document.getElementById('product-modal-close');
 
@@ -214,6 +215,8 @@ if (productModal && productCards.length) {
     priceEl.textContent = isSold ? 'SOLD' : card.dataset.price;
     priceEl.classList.toggle('sold', isSold);
 
+    noteEl.textContent = card.dataset.note || '';
+    noteEl.style.display = card.dataset.note ? 'block' : 'none';
     descEl.textContent = card.dataset.desc || '';
     descEl.style.display = card.dataset.desc ? '' : 'none';
     materialEl.textContent = card.dataset.material || '';
