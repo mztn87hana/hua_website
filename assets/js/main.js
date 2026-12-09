@@ -32,30 +32,6 @@ if (hamburger && navMobile && closeBtn) {
   });
 }
 
-// service dropdown
-document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-  const trigger = dropdown.querySelector('.nav-trigger');
-  trigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = dropdown.classList.contains('open');
-    document.querySelectorAll('.nav-dropdown.open').forEach(d => {
-      d.classList.remove('open');
-      d.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
-    });
-    if (!isOpen) {
-      dropdown.classList.add('open');
-      trigger.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-document.addEventListener('click', () => {
-  document.querySelectorAll('.nav-dropdown.open').forEach(d => {
-    d.classList.remove('open');
-    d.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
-  });
-});
-
 // accordion (FAQ)
 document.querySelectorAll('.accordion-trigger').forEach(trigger => {
   trigger.addEventListener('click', () => {
