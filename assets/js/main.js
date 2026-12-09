@@ -141,8 +141,9 @@ function createSlider(sliderEl, onChange) {
 const modal = document.getElementById('gallery-modal');
 const modalClose = document.getElementById('modal-close');
 const pairItems = document.querySelectorAll('.pair-item');
+const sectionCards = document.querySelectorAll('.section-card[data-dir]');
 
-if (modal && pairItems.length) {
+if (modal && (pairItems.length || sectionCards.length)) {
   const dotsWrap = document.getElementById('modal-dots');
 
   const slider = createSlider(document.getElementById('modal-slider'), index => {
@@ -163,8 +164,7 @@ if (modal && pairItems.length) {
     }
   }
 
-  function openModal(item) {
-    const urls = [item.dataset.front, item.dataset.side];
+  function openModal(urls) {
     buildDots(urls.length);
     slider.setSlides(urls, 0);
     modal.classList.add('open');
@@ -176,7 +176,12 @@ if (modal && pairItems.length) {
     document.body.style.overflow = '';
   }
 
-  pairItems.forEach(item => item.addEventListener('click', () => openModal(item)));
+  pairItems.forEach(item => item.addEventListener('click', () => openModal([item.dataset.front, item.dataset.side])));
+  sectionCards.forEach(card => card.addEventListener('click', () => {
+    const count = Number(card.dataset.count);
+    const urls = Array.from({ length: count }, (_, i) => `${card.dataset.dir}${String(i + 1).padStart(2, '0')}.jpg`);
+    openModal(urls);
+  }));
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 }
