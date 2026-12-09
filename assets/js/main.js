@@ -76,13 +76,31 @@ if (modal && pairItems.length) {
   let images = [];
   let currentIndex = 0;
 
+  const dotsWrap = document.getElementById('modal-dots');
+
   function showImage(index) {
     currentIndex = (index + images.length) % images.length;
     modalImg.src = images[currentIndex];
+    dotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    images.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'modal-dot';
+      dot.setAttribute('aria-label', `${i + 1}枚目を表示`);
+      dot.addEventListener('click', () => showImage(i));
+      dotsWrap.appendChild(dot);
+    });
   }
 
   function openModal(item) {
     images = [item.dataset.front, item.dataset.side];
+    buildDots();
     showImage(0);
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -96,9 +114,6 @@ if (modal && pairItems.length) {
   pairItems.forEach(item => item.addEventListener('click', () => openModal(item)));
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-
-  document.getElementById('modal-prev')?.addEventListener('click', () => showImage(currentIndex - 1));
-  document.getElementById('modal-next')?.addEventListener('click', () => showImage(currentIndex + 1));
 
   let touchStartX = null;
   const modalContent = modal.querySelector('.modal-content');
