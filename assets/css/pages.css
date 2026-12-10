@@ -1,5 +1,6 @@
 /* page hero */
-.page-hero { padding: 10rem 1.5rem 4rem; border-bottom: 1px solid var(--line); }
+/* underline spans the same width as the section-title lines (container padding excluded) */
+.page-hero { padding: 10rem 1.5rem 4rem; background-image: linear-gradient(var(--line), var(--line)); background-size: calc(100% - 3rem) 1px; background-position: center bottom; background-repeat: no-repeat; }
 
 .page-hero-sub {
   font-family: var(--font-en);
