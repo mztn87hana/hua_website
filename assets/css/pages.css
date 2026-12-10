@@ -44,6 +44,9 @@ section[id] { scroll-margin-top: 6rem; }
 /* service tabs (switch between the four service pages) */
 .page-hero.has-tabs { padding-bottom: 0; }
 
+/* pages without the underline (ABOUT) */
+.page-hero.no-line { background-image: none; }
+
 .service-tabs { display: flex; gap: 2rem; margin-top: 2.5rem; overflow-x: auto; }
 
 .service-tabs a {
@@ -138,6 +141,9 @@ section[id] { scroll-margin-top: 6rem; }
 
 /* gallery */
 .collection-block { margin-bottom: 4rem; }
+
+/* line between the collections (same width as the section-title lines) */
+.collection-block + .collection-block { border-top: 1px solid var(--line); padding-top: 3rem; margin-top: -1rem; }
 
 .collection-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 
