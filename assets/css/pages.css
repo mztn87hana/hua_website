@@ -1,5 +1,5 @@
 /* page hero */
-.page-hero { padding: 10rem 1.5rem 4rem; }
+.page-hero { padding: 10rem 1.5rem 4rem; border-bottom: 1px solid var(--line); }
 
 .page-hero-sub {
   font-family: var(--font-en);
