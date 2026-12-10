@@ -486,9 +486,32 @@ section[id] { scroll-margin-top: 6rem; }
 .knit-card-price.sold { color: var(--line); }
 
 /* product modal (KNIT ITEMS) */
-#product-modal-img-wrap { height: 50vh; max-width: 100%; aspect-ratio: 3/4; background-color: #1A1A1A; overflow: hidden; margin: 0 auto 1.5rem; }
+/* wrapper shrinks to the photo size so the arrows sit on the photo's edges */
+.product-slider-wrap { position: relative; width: fit-content; max-width: 100%; margin: 0 auto 1.5rem; }
 
-/* tall content scrolls inside the modal; the close button stays visible */
+#product-modal-img-wrap { height: 50vh; max-width: 100%; aspect-ratio: 3/4; background-color: #1A1A1A; overflow: hidden; margin: 0 auto; }
+
+/* sideways triangle arrows on a soft dark circle (always visible, also on touch screens) */
+.product-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background-color: rgba(13, 13, 13, 0.45); border: none; padding: 0; color: var(--text-light); cursor: pointer; transition: color 0.3s, background-color 0.3s; }
+
+.product-arrow[hidden] { display: none; }
+
+.product-arrow:disabled { visibility: hidden; }
+
+.product-arrow::before { content: ''; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+
+.product-arrow-prev { left: 0.5rem; }
+
+.product-arrow-prev::before { border-right: 12px solid currentColor; margin-left: -2px; }
+
+.product-arrow-next { right: 0.5rem; }
+
+.product-arrow-next::before { border-left: 12px solid currentColor; margin-right: -2px; }
+
+@media (hover: hover) {
+  .product-arrow:hover { color: var(--accent-sub); background-color: rgba(13, 13, 13, 0.7); }
+}
+
 #product-modal { justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
 #product-modal .modal-content { margin: auto 0; padding: 2rem 0; }

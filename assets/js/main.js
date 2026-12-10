@@ -205,11 +205,22 @@ if (productModal && productCards.length) {
 
   const productDotsWrap = document.getElementById('product-modal-dots');
 
-  const productSlider = createSlider(imgWrap, index => {
+  const productPrev = document.getElementById('product-modal-prev');
+  const productNext = document.getElementById('product-modal-next');
+
+  const productSlider = createSlider(imgWrap, (index, count) => {
     productDotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
       dot.classList.toggle('active', i === index);
     });
+    // 写真が2枚以上のときだけ矢印を出す。端では片方を隠す
+    productPrev.hidden = count < 2;
+    productNext.hidden = count < 2;
+    productPrev.disabled = index === 0;
+    productNext.disabled = index === count - 1;
   });
+
+  productPrev.addEventListener('click', () => productSlider.goTo(productSlider.getIndex() - 1));
+  productNext.addEventListener('click', () => productSlider.goTo(productSlider.getIndex() + 1));
 
   function buildProductDots(count) {
     productDotsWrap.innerHTML = '';
