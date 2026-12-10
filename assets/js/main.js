@@ -137,23 +137,25 @@ function createSlider(sliderEl, onChange) {
   return { setSlides, goTo, getIndex: () => index };
 }
 
-// past works modal (front/side swipe pairs)
-const modal = document.getElementById('gallery-modal');
-const modalClose = document.getElementById('modal-close');
-const pairItems = document.querySelectorAll('.pair-item');
-const sectionCards = document.querySelectorAll('.section-card[data-dir]');
+// arrows + dots shared by every photo modal
+// ・写真が1枚だけのときは矢印もドットも出さない
+// ・1枚目では「前へ」、最後の写真では「次へ」を隠す
+function createModalNav(prevEl, nextEl, dotsWrap) {
+  let slider = null;
 
-if (modal && (pairItems.length || sectionCards.length)) {
-  const dotsWrap = document.getElementById('modal-dots');
-
-  const slider = createSlider(document.getElementById('modal-slider'), index => {
+  function update(index, count) {
     dotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
       dot.classList.toggle('active', i === index);
     });
-  });
+    prevEl.hidden = count < 2;
+    nextEl.hidden = count < 2;
+    prevEl.disabled = index === 0;
+    nextEl.disabled = index === count - 1;
+  }
 
   function buildDots(count) {
     dotsWrap.innerHTML = '';
+    if (count < 2) return;
     for (let i = 0; i < count; i++) {
       const dot = document.createElement('button');
       dot.type = 'button';
@@ -164,8 +166,32 @@ if (modal && (pairItems.length || sectionCards.length)) {
     }
   }
 
+  function attach(s) {
+    slider = s;
+    prevEl.addEventListener('click', () => slider.goTo(slider.getIndex() - 1));
+    nextEl.addEventListener('click', () => slider.goTo(slider.getIndex() + 1));
+  }
+
+  return { update, buildDots, attach };
+}
+
+// past works modal (front/side swipe pairs)
+const modal = document.getElementById('gallery-modal');
+const modalClose = document.getElementById('modal-close');
+const pairItems = document.querySelectorAll('.pair-item');
+const sectionCards = document.querySelectorAll('.section-card[data-dir]');
+
+if (modal && (pairItems.length || sectionCards.length)) {
+  const nav = createModalNav(
+    document.getElementById('modal-prev'),
+    document.getElementById('modal-next'),
+    document.getElementById('modal-dots')
+  );
+  const slider = createSlider(document.getElementById('modal-slider'), nav.update);
+  nav.attach(slider);
+
   function openModal(urls) {
-    buildDots(urls.length);
+    nav.buildDots(urls.length);
     slider.setSlides(urls, 0);
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -203,47 +229,21 @@ if (productModal && productCards.length) {
   const buyBtn = document.getElementById('product-modal-buy');
   const closeBtn2 = document.getElementById('product-modal-close');
 
-  const productDotsWrap = document.getElementById('product-modal-dots');
-
-  const productPrev = document.getElementById('product-modal-prev');
-  const productNext = document.getElementById('product-modal-next');
-
-  const productSlider = createSlider(imgWrap, (index, count) => {
-    productDotsWrap.querySelectorAll('.modal-dot').forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
-    });
-    // 写真が2枚以上のときだけ矢印を出す。端では片方を隠す
-    productPrev.hidden = count < 2;
-    productNext.hidden = count < 2;
-    productPrev.disabled = index === 0;
-    productNext.disabled = index === count - 1;
-  });
-
-  productPrev.addEventListener('click', () => productSlider.goTo(productSlider.getIndex() - 1));
-  productNext.addEventListener('click', () => productSlider.goTo(productSlider.getIndex() + 1));
-
-  function buildProductDots(count) {
-    productDotsWrap.innerHTML = '';
-    if (count < 2) return;
-    for (let i = 0; i < count; i++) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'modal-dot';
-      dot.setAttribute('aria-label', `${i + 1}枚目を表示`);
-      dot.addEventListener('click', () => productSlider.goTo(i));
-      productDotsWrap.appendChild(dot);
-    }
-    productSlider.goTo(0, false);
-  }
+  const productNav = createModalNav(
+    document.getElementById('product-modal-prev'),
+    document.getElementById('product-modal-next'),
+    document.getElementById('product-modal-dots')
+  );
+  const productSlider = createSlider(imgWrap, productNav.update);
+  productNav.attach(productSlider);
 
   function openProductModal(card) {
     const urls = (card.dataset.imgs || '').split('|').filter(Boolean);
+    productNav.buildDots(urls.length);
     productSlider.setSlides(urls, 0);
     if (urls.length === 0) {
       imgWrap.querySelector('.slider-track').innerHTML = '<div class="img-placeholder">coming soon...</div>';
     }
-    buildProductDots(urls.length);
-
     nameEl.textContent = card.dataset.name;
 
     const isSold = card.dataset.sold === 'true';
@@ -292,16 +292,18 @@ const worksModal = document.getElementById('works-modal');
 
 if (worksModal) {
   const worksModalClose = document.getElementById('works-modal-close');
-  const worksPrev = document.getElementById('works-modal-prev');
-  const worksNext = document.getElementById('works-modal-next');
   const worksImgs = [...document.querySelectorAll('.work-thumb img')];
 
-  const worksSlider = createSlider(document.getElementById('works-modal-slider'), (index, count) => {
-    worksPrev.disabled = index === 0;
-    worksNext.disabled = index === count - 1;
-  });
+  const worksNav = createModalNav(
+    document.getElementById('works-modal-prev'),
+    document.getElementById('works-modal-next'),
+    document.getElementById('works-modal-dots')
+  );
+  const worksSlider = createSlider(document.getElementById('works-modal-slider'), worksNav.update);
+  worksNav.attach(worksSlider);
 
   function openWorksModal(group, i) {
+    worksNav.buildDots(group.length);
     worksSlider.setSlides(group.map(img => img.src), i);
     worksModal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -322,6 +324,4 @@ if (worksModal) {
   });
   worksModalClose.addEventListener('click', closeWorksModal);
   worksModal.addEventListener('click', e => { if (e.target === worksModal) closeWorksModal(); });
-  worksPrev.addEventListener('click', () => worksSlider.goTo(worksSlider.getIndex() - 1));
-  worksNext.addEventListener('click', () => worksSlider.goTo(worksSlider.getIndex() + 1));
 }

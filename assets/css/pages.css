@@ -297,6 +297,8 @@ section[id] { scroll-margin-top: 6rem; }
 
 .modal-dot.active { background-color: var(--text-light); }
 
+.modal-dots:empty { display: none; }
+
 /* swipe / slide */
 .slider { overflow: hidden; touch-action: pan-y; cursor: grab; }
 
@@ -326,7 +328,7 @@ section[id] { scroll-margin-top: 6rem; }
   line-height: 1;
   cursor: pointer;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
-  opacity: 0.6;
+  opacity: 0.85;
   transition: opacity 0.3s;
 }
 
@@ -336,11 +338,6 @@ section[id] { scroll-margin-top: 6rem; }
 
 .modal-arrow:hover { opacity: 1; color: var(--accent-sub); }
 
-@media (hover: hover) {
-  .modal-arrow { opacity: 0; }
-  .modal-content:hover .modal-arrow { opacity: 0.8; }
-  .modal-content:hover .modal-arrow:hover { opacity: 1; color: var(--accent-sub); }
-}
 
 /* about */
 .about-image { aspect-ratio: 3/4; background-color: #1A1A1A; border: 1px solid var(--line); max-width: 400px; margin-bottom: 3rem; overflow: hidden; }
@@ -490,11 +487,6 @@ section[id] { scroll-margin-top: 6rem; }
 .product-slider-wrap { position: relative; margin: 0 auto 1.5rem; }
 
 .modal-arrow[hidden] { display: none; }
-
-/* KNIT product modal: arrows are always visible (PC and phone), not only on hover */
-#product-modal .modal-arrow { opacity: 0.85; }
-
-#product-modal .modal-arrow:hover { opacity: 1; color: var(--accent-sub); }
 
 #product-modal-img-wrap { height: 50vh; max-width: 100%; aspect-ratio: 3/4; background-color: #1A1A1A; overflow: hidden; margin: 0 auto; }
 
