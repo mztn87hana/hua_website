@@ -491,6 +491,11 @@ section[id] { scroll-margin-top: 6rem; }
 
 .modal-arrow[hidden] { display: none; }
 
+/* KNIT product modal: arrows are always visible (PC and phone), not only on hover */
+#product-modal .modal-arrow { opacity: 0.85; }
+
+#product-modal .modal-arrow:hover { opacity: 1; color: var(--accent-sub); }
+
 #product-modal-img-wrap { height: 50vh; max-width: 100%; aspect-ratio: 3/4; background-color: #1A1A1A; overflow: hidden; margin: 0 auto; }
 
 #product-modal { justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
