@@ -255,9 +255,8 @@ header {
 }
 
 .btn:hover {
-  background-color: var(--accent-main);
-  border-color: var(--accent-main);
-  color: var(--text-light);
+  border-color: var(--accent-sub);
+  color: var(--accent-sub);
 }
 
 .btn-accent {
@@ -271,7 +270,7 @@ header {
   color: var(--text-light);
 }
 
-/* hover rule: purple buttons -> terracotta / outline (white-border) buttons -> purple */
+/* hover rule: purple buttons -> terracotta fill / outline (white-border) buttons -> terracotta border + text */
 
 /* footer */
 footer {

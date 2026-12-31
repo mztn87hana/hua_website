@@ -37,7 +37,7 @@
   transition: all 0.3s;
 }
 
-.service-quicknav a:hover { opacity: 1; border-color: var(--accent-main); background-color: var(--accent-main); }
+.service-quicknav a:hover { opacity: 1; border-color: var(--accent-sub); color: var(--accent-sub); }
 
 section[id] { scroll-margin-top: 6rem; }
 
@@ -208,7 +208,7 @@ section[id] { scroll-margin-top: 6rem; }
 
 .catalog-nav a { opacity: 0.8; }
 
-.catalog-nav a:hover { background-color: var(--accent-main); border-color: var(--accent-main); opacity: 1; }
+.catalog-nav a:hover { border-color: var(--accent-sub); color: var(--accent-sub); opacity: 1; }
 
 .catalog-nav .disabled { opacity: 0.25; border-color: var(--line); pointer-events: none; }
 
@@ -358,7 +358,7 @@ section[id] { scroll-margin-top: 6rem; }
 
 .instagram-link { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-en); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.15em; border: 1px solid var(--line); padding: 0.75rem 1.5rem; transition: all 0.3s; }
 
-.instagram-link:hover { background-color: var(--accent-main); border-color: var(--accent-main); color: var(--text-light); }
+.instagram-link:hover { border-color: var(--accent-sub); color: var(--accent-sub); }
 
 /* faq */
 .faq-list { max-width: 720px; }
