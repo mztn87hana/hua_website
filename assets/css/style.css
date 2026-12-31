@@ -221,7 +221,7 @@ header {
 /* fixed CTA */
 .cta-fixed {
   position: fixed;
-  bottom: 2rem; right: 1.5rem;
+  bottom: 4rem; right: 1.5rem;
   z-index: 98;
   background-color: var(--accent-main);
   color: var(--text-light);
@@ -238,6 +238,30 @@ header {
 }
 
 .cta-fixed:hover { background-color: var(--accent-sub); }
+
+/* back-to-top arrow (sits under the fixed CONTACT, quiet until hovered) */
+.to-top {
+  position: fixed;
+  bottom: 1.25rem; right: 1.5rem;
+  z-index: 98;
+  box-sizing: border-box;
+  width: 4.625rem; height: 2.25rem;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  background-color: rgba(13, 13, 13, 0.7);
+  border: 1px solid var(--line);
+  color: var(--text-light);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  transition: opacity 0.3s, visibility 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.to-top.show { opacity: 0.55; visibility: visible; }
+
+.to-top svg { width: 0.9rem; height: 0.9rem; }
+
+.to-top:hover { opacity: 1; border-color: var(--accent-sub); color: var(--accent-sub); }
 
 /* buttons */
 .btn {

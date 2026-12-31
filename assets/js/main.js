@@ -327,3 +327,17 @@ if (worksModal) {
   worksModalClose.addEventListener('click', closeWorksModal);
   worksModal.addEventListener('click', e => { if (e.target === worksModal) closeWorksModal(); });
 }
+
+// back-to-top arrow: fades in after scrolling down a bit, smooth-scrolls to the top
+(() => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(btn);
+  const update = () => btn.classList.toggle('show', window.scrollY > 300);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
