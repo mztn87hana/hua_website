@@ -421,6 +421,15 @@ section[id] { scroll-margin-top: 6rem; }
 
 .accordion-item[id] { scroll-margin-top: 6rem; }
 
+/* GIFT works: the cards are always fully shown (no open/close) */
+.works-open .accordion-body { display: block; }
+
+.works-open .accordion-trigger { cursor: default; }
+
+.works-open .accordion-item:hover { border-color: var(--line); }
+
+.works-shop { margin-top: 1.5rem; }
+
 /* contact */
 .contact-intro { font-size: 0.9rem; line-height: 2; opacity: 0.8; margin-bottom: 3rem; max-width: 520px; }
 

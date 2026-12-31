@@ -34,6 +34,7 @@ if (hamburger && navMobile && closeBtn) {
 
 // accordion (FAQ)
 document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+  if (trigger.closest('.works-open')) return; // GIFT cards stay open
   trigger.addEventListener('click', () => {
     const item = trigger.closest('.accordion-item');
     const isOpen = item.classList.contains('open');
@@ -43,7 +44,7 @@ document.querySelectorAll('.accordion-trigger').forEach(trigger => {
 });
 
 // works accordion: while a card is open, a click anywhere inside it closes it (photos still open the viewer)
-document.querySelectorAll('.works-accordion .accordion-item').forEach(item => {
+document.querySelectorAll('.works-accordion:not(.works-open) .accordion-item').forEach(item => {
   item.addEventListener('click', e => {
     if (!item.classList.contains('open')) return;
     if (e.target.closest('.accordion-trigger') || e.target.closest('.work-thumb')) return;
