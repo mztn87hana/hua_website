@@ -37,7 +37,7 @@
   transition: all 0.3s;
 }
 
-.service-quicknav a:hover { opacity: 1; border-color: var(--accent-sub); color: var(--accent-sub); }
+.service-quicknav a:hover { opacity: 1; border-color: var(--accent-main); background-color: var(--accent-main); }
 
 section[id] { scroll-margin-top: 6rem; }
 
