@@ -47,7 +47,7 @@ document.querySelectorAll('.accordion-trigger').forEach(trigger => {
 document.querySelectorAll('.works-accordion:not(.works-open) .accordion-item').forEach(item => {
   item.addEventListener('click', e => {
     if (!item.classList.contains('open')) return;
-    if (e.target.closest('.accordion-trigger') || e.target.closest('.work-thumb')) return;
+    if (e.target.closest('.accordion-trigger') || e.target.closest('.work-thumb') || e.target.closest('.knit-card')) return;
     if (window.getSelection().toString()) return;
     item.classList.remove('open');
   });
@@ -293,7 +293,8 @@ const worksModal = document.getElementById('works-modal');
 
 if (worksModal) {
   const worksModalClose = document.getElementById('works-modal-close');
-  const worksImgs = [...document.querySelectorAll('.work-thumb img')];
+  const photoSel = '.work-thumb img, .knit-card-img img'; // plain photo tiles and product-style cards
+  const worksImgs = [...document.querySelectorAll(photoSel)];
 
   const worksNav = createModalNav(
     document.getElementById('works-modal-prev'),
@@ -316,10 +317,10 @@ if (worksModal) {
   }
 
   worksImgs.forEach(img => {
-    const thumb = img.closest('.work-thumb');
+    const thumb = img.closest('.work-thumb, .knit-card');
     thumb.addEventListener('click', () => {
       const scope = thumb.closest('.accordion-body') || document;
-      const group = [...scope.querySelectorAll('.work-thumb img')];
+      const group = [...scope.querySelectorAll(photoSel)];
       openWorksModal(group, group.indexOf(img));
     });
   });

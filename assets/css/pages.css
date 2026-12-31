@@ -497,6 +497,8 @@ section[id] { scroll-margin-top: 6rem; }
 
 .knit-card-price.sold { color: var(--line); }
 
+.knit-card-price.quote { font-family: var(--font-ja); font-size: 0.75rem; font-weight: 400; opacity: 0.8; }
+
 /* product modal (KNIT ITEMS) */
 /* arrows (same look as the COSTUME / GIFT photo modal) are centered on the photo */
 .product-slider-wrap { position: relative; margin: 0 auto 1.5rem; }
