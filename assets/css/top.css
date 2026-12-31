@@ -159,7 +159,7 @@
 
 .contact-lead { font-size: 0.9rem; opacity: 0.8; margin-bottom: 2.5rem; letter-spacing: 0.1em; }
 
-.top-contact .section-cta { text-align: center; }
+.top-contact .section-cta, .top-store .section-cta { text-align: center; }
 
 .contact-form { display: flex; flex-direction: column; gap: 1.5rem; max-width: 600px; }
 
