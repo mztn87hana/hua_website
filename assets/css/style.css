@@ -271,12 +271,7 @@ header {
   color: var(--text-light);
 }
 
-/* buttons that go to Instagram: purple on hover (same as the other site buttons) */
-.btn-accent[href*="instagram.com"]:hover,
-.btn-accent[href*="ig.me"]:hover {
-  background-color: var(--accent-main);
-  border-color: var(--accent-main);
-}
+/* hover rule: purple buttons -> terracotta / outline (white-border) buttons -> purple */
 
 /* footer */
 footer {
