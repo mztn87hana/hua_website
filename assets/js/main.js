@@ -266,9 +266,9 @@ if (productModal && productCards.length) {
       buyBtn.href = 'costume.html';
       buyBtn.removeAttribute('target');
     } else {
-      orderNoteEl.textContent = `ご注文希望の"${card.dataset.name}"を、インスタグラムDMでお送りください`;
+      orderNoteEl.textContent = 'ご購入はオンラインショップ（BASE）からお願いします';
       buyBtn.textContent = '購入する';
-      buyBtn.href = 'https://ig.me/m/hua.__official';
+      buyBtn.href = 'https://huaofficial.base.shop';
       buyBtn.target = '_blank';
     }
     orderNoteEl.style.display = isSold ? 'none' : 'block';
