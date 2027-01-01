@@ -181,8 +181,9 @@ const modal = document.getElementById('gallery-modal');
 const modalClose = document.getElementById('modal-close');
 const pairItems = document.querySelectorAll('.pair-item');
 const sectionCards = document.querySelectorAll('.section-card[data-dir]');
+const photoTiles = document.querySelectorAll('.photo-tile');
 
-if (modal && (pairItems.length || sectionCards.length)) {
+if (modal && (pairItems.length || sectionCards.length || photoTiles.length)) {
   const nav = createModalNav(
     document.getElementById('modal-prev'),
     document.getElementById('modal-next'),
@@ -191,9 +192,9 @@ if (modal && (pairItems.length || sectionCards.length)) {
   const slider = createSlider(document.getElementById('modal-slider'), nav.update);
   nav.attach(slider);
 
-  function openModal(urls) {
+  function openModal(urls, startIndex = 0) {
     nav.buildDots(urls.length);
-    slider.setSlides(urls, 0);
+    slider.setSlides(urls, startIndex);
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -208,6 +209,11 @@ if (modal && (pairItems.length || sectionCards.length)) {
     const count = Number(card.dataset.count);
     const urls = Array.from({ length: count }, (_, i) => `${card.dataset.dir}${String(i + 1).padStart(2, '0')}.jpg`);
     openModal(urls);
+  }));
+  // photo tiles: the whole group opens in the viewer, starting from the tapped photo
+  photoTiles.forEach((tile, i) => tile.addEventListener('click', () => {
+    const group = [...photoTiles].filter(t => t.dataset.group === tile.dataset.group);
+    openModal(group.map(t => t.dataset.full), group.indexOf(tile));
   }));
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });

@@ -91,10 +91,10 @@ section[id] { scroll-margin-top: 6rem; }
 /* shared hover for photo cards: zoom + whitish tint + purple border */
 .work-thumb:hover { border-color: var(--accent-main); }
 
-.work-thumb::after, .section-card-img::after, .pair-item::after, .knit-card-img::after { content: ''; position: absolute; inset: 0; background-color: rgba(212, 206, 255, 0.22); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.work-thumb::after, .section-card-img::after, .pair-item::after, .photo-tile::after, .knit-card-img::after { content: ''; position: absolute; inset: 0; background-color: rgba(212, 206, 255, 0.22); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 
 @media (hover: hover) {
-  .work-thumb:hover::after, .section-card:hover .section-card-img::after, .pair-item:hover::after, .knit-card:hover .knit-card-img::after { opacity: 1; }
+  .work-thumb:hover::after, .section-card:hover .section-card-img::after, .pair-item:hover::after, .photo-tile:hover::after, .knit-card:hover .knit-card-img::after { opacity: 1; }
 }
 
 /* two portrait photos on top, one wide photo underneath */
@@ -182,6 +182,15 @@ section[id] { scroll-margin-top: 6rem; }
 .pair-item:hover img { transform: scale(1.04); }
 
 .pair-item .pair-side { opacity: 0; }
+
+/* single photo tile (27 New Year Collection): opens the whole set in the viewer */
+.photo-tile { position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 3/4; overflow: hidden; background-color: #1A1A1A; border: 1px solid var(--line); cursor: pointer; transition: border-color 0.3s; }
+
+.photo-tile:hover { border-color: var(--accent-main); }
+
+.photo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+
+.photo-tile:hover img { transform: scale(1.04); }
 
 @media (hover: hover) {
   .pair-item:hover .pair-side { opacity: 1; }
