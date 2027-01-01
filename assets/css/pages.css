@@ -41,6 +41,8 @@
 
 section[id] { scroll-margin-top: 6rem; }
 
+.collection-block[id] { scroll-margin-top: 6rem; }
+
 /* service tabs (switch between the four service pages) */
 .page-hero.has-tabs { padding-bottom: 0; }
 
